@@ -1,0 +1,24 @@
+[package]
+name = "dow-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dow-core = { workspace = true }
+leptos = { version = "0.8", features = ["csr"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+console_error_panic_hook = "0.1"
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+  "Storage",
+  "Window",
+  "KeyboardEvent",
+  "Performance",
+  "MediaQueryList",
+]

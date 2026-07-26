@@ -1,0 +1,13 @@
+[package]
+name = "dow-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Terminal drill for DoW-Practice, reusing dow-core"
+
+[[bin]]
+name = "dow"
+path = "src/main.rs"
+
+[dependencies]
+dow-core = { workspace = true }

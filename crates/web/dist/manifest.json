@@ -1,0 +1,16 @@
+{
+  "name": "DoW Practice",
+  "short_name": "DoW Practice",
+  "description": "Practice recalling the day of the week for any date, with Doomsday algorithm hints.",
+  "start_url": "/DoW-Practice/",
+  "scope": "/DoW-Practice/",
+  "display": "standalone",
+  "background_color": "#14151a",
+  "theme_color": "#14151a",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "icon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}
