@@ -33,8 +33,9 @@ pub fn StatsPanel(store: Store) -> impl IntoView {
         })
     };
     let unaided_line = move || session.with(|s| pct(s.stats.unaided_accuracy()));
-    let streak_line =
-        move || session.with(|s| format!("{} (best {})", s.stats.current_streak, s.stats.best_streak));
+    let streak_line = move || {
+        session.with(|s| format!("{} (best {})", s.stats.current_streak, s.stats.best_streak))
+    };
     let median_line = move || {
         session.with(|s| {
             s.stats

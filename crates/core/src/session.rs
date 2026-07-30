@@ -291,6 +291,23 @@ mod tests {
     }
 
     #[test]
+    fn hints_revealed_after_grading_do_not_rewrite_the_attempt() {
+        // What the web UI's "Explain" button does: walk the working after a miss. The attempt is
+        // already banked, so the extra reveals must not retroactively mark it as hinted.
+        let mut s = session();
+        let truth = s.current().date.weekday();
+        s.answer(truth.offset(1), 2_000.0);
+        assert_eq!(s.stats.unaided_attempts, 1);
+
+        for _ in 0..HintStage::COUNT {
+            assert!(s.reveal_next_hint().is_some());
+        }
+        assert_eq!(s.last_outcome().unwrap().hints_shown, 0);
+        assert_eq!(s.stats.unaided_attempts, 1, "explaining is not a hint");
+        assert_eq!(s.stats.total_attempts, 1);
+    }
+
+    #[test]
     fn hint_count_resets_with_each_question() {
         let mut s = session();
         s.reveal_next_hint();

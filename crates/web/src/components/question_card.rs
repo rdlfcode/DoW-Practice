@@ -43,7 +43,7 @@ pub fn QuestionCard(store: Store) -> impl IntoView {
             <Show when=move || !is_answered()>
                 <p class="answer-buffer" class:empty=move || buffer_text().is_empty()>
                     {move || if buffer_text().is_empty() {
-                        "type or tap an answer".to_string()
+                        "select an answer".to_string()
                     } else {
                         buffer_text()
                     }}

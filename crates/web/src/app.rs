@@ -51,6 +51,26 @@ impl Store {
         });
     }
 
+    /// Reveal the next worked step *after* a miss, so the user can see where it went wrong.
+    ///
+    /// Reuses the hint reveal rather than duplicating it: grading already banked `hints_shown`
+    /// in the outcome, so stepping through the working here cannot retro-edit the attempt's
+    /// stats. Only offered on a miss — after a correct answer there is nothing to explain.
+    pub fn explain(&self) {
+        if !self.missed() {
+            return;
+        }
+        self.session.update(|s| {
+            s.reveal_next_hint();
+        });
+    }
+
+    /// Whether the current question has been graded and came out wrong.
+    pub fn missed(&self) -> bool {
+        self.session
+            .with(|s| s.last_outcome().is_some_and(|o| !o.correct))
+    }
+
     /// Move to a new question and reset the per-question input state.
     pub fn advance(&self) {
         self.session.update(|s| {
@@ -105,8 +125,8 @@ pub fn App() -> impl IntoView {
     view! {
         <div class="app">
             <header class="app-header">
-                <h1>"Day of the Week Drill"</h1>
-                <p class="subtitle">"Doomsday algorithm practice"</p>
+                <h1>"Day of the Week Practice"</h1>
+                <p class="subtitle">"using the Doomsday Algorithm"</p>
             </header>
 
             <main class="app-main">
@@ -137,6 +157,13 @@ fn handle_keydown(store: Store, ev: KeyboardEvent) {
     let key = ev.key();
 
     if store.session.with(|s| s.is_answered()) {
+        // Same key as the hint reveal, so "?" keeps meaning "show me more working" on both
+        // sides of grading instead of skipping ahead to the next date.
+        if key == "?" && store.missed() {
+            ev.prevent_default();
+            store.explain();
+            return;
+        }
         if is_continue_key(&key) || key.chars().count() == 1 {
             ev.prevent_default();
             store.advance();
